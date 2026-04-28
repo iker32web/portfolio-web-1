@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Huerta de Ana · Fruta fresca del barrio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --verde: #2D5016;
+  --verde-mid: #4A7C2F;
+  --verde-light: #8BC34A;
+  --naranja: #E8650A;
+  --amarillo: #F5C842;
+  --crema: #FDF6E3;
+  --crema-dark: #F0E8CC;
+  --text: #1A1A1A;
+  --text-muted: #5A5A5A;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'DM Sans', sans-serif; background: var(--crema); color: var(--text); overflow-x: hidden; }
+
+nav {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.2rem 3rem; background: var(--verde);
+  position: sticky; top: 0; z-index: 100;
+}
+.logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 900; color: var(--crema); letter-spacing: -0.02em; }
+.logo span { color: var(--amarillo); }
+nav ul { display: flex; gap: 2rem; list-style: none; }
+nav ul a { color: rgba(253,246,227,0.75); text-decoration: none; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s; }
+nav ul a:hover { color: var(--amarillo); }
+
+.hero {
+  min-height: 90vh; display: grid; grid-template-columns: 1fr 1fr;
+  background: var(--verde); position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; width: 600px; height: 600px;
+  border-radius: 50%; background: var(--verde-mid);
+  top: -100px; right: -100px; opacity: 0.4;
+}
+.hero-text {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 4rem 3rem; position: relative; z-index: 2;
+}
+.hero-badge {
+  display: inline-block; background: var(--amarillo); color: var(--verde);
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 6px 14px; border-radius: 2px; margin-bottom: 1.5rem; width: fit-content;
+  animation: fadeUp 0.6s ease both;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 4vw, 3.8rem);
+  font-weight: 900; line-height: 1.05; color: var(--crema); margin-bottom: 1.25rem;
+  animation: fadeUp 0.7s 0.1s ease both;
+}
+.hero h1 em { font-style: italic; color: var(--amarillo); }
+.hero-sub {
+  font-size: 1rem; color: rgba(253,246,227,0.7); line-height: 1.7;
+  max-width: 380px; margin-bottom: 2rem; font-weight: 300;
+  animation: fadeUp 0.7s 0.2s ease both;
+}
+.hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp 0.7s 0.3s ease both; }
+.btn-primary {
+  background: var(--naranja); color: white; padding: 14px 28px;
+  border: none; border-radius: 3px; font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem; font-weight: 500; cursor: pointer;
+  transition: transform 0.15s, background 0.15s; text-decoration: none; display: inline-block;
+}
+.btn-primary:hover { background: #c9540a; transform: translateY(-1px); }
+.btn-outline {
+  background: transparent; color: var(--crema); padding: 14px 28px;
+  border: 1.5px solid rgba(253,246,227,0.4); border-radius: 3px;
+  font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 500;
+  cursor: pointer; transition: border-color 0.15s, color 0.15s;
+  text-decoration: none; display: inline-block;
+}
+.btn-outline:hover { border-color: var(--amarillo); color: var(--amarillo); }
+.hero-visual {
+  display: flex; align-items: center; justify-content: center;
+  padding: 3rem; position: relative; z-index: 2; animation: fadeIn 1s 0.2s ease both;
+}
+.fruit-circle {
+  width: 340px; height: 340px; background: var(--crema); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font-size: 8rem;
+  box-shadow: 0 0 0 20px rgba(253,246,227,0.08), 0 0 0 40px rgba(253,246,227,0.04);
+  animation: float 4s ease-in-out infinite; position: relative;
+}
+.fruit-orbit { position: absolute; font-size: 2.5rem; animation: orbit 8s linear infinite; }
+.fruit-orbit:nth-child(2) { animation-delay: -2.6s; }
+.fruit-orbit:nth-child(3) { animation-delay: -5.3s; }
+
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(190px) rotate(0deg); }
+  to   { transform: rotate(360deg) translateX(190px) rotate(-360deg); }
+}
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.stats-bar {
+  background: var(--crema-dark); padding: 1.5rem 3rem;
+  display: flex; justify-content: center; gap: 5rem;
+  border-bottom: 1px solid rgba(45,80,22,0.1);
+}
+.stat { text-align: center; }
+.stat-num { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--verde); }
+.stat-lab { font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.05em; text-transform: uppercase; }
+
+.section { padding: 5rem 3rem; }
+.section-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--naranja); margin-bottom: 0.75rem; }
+.section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 700; color: var(--verde); line-height: 1.2; margin-bottom: 1rem; max-width: 500px; }
+.section-sub { font-size: 0.95rem; color: var(--text-muted); line-height: 1.7; max-width: 480px; margin-bottom: 3rem; }
+
+.productos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.25rem; max-width: 900px; }
+.producto-card {
+  background: white; border-radius: 8px; padding: 1.5rem 1.25rem; text-align: center;
+  border: 1px solid rgba(45,80,22,0.08); transition: transform 0.2s, box-shadow 0.2s; cursor: pointer;
+}
+.producto-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(45,80,22,0.12); }
+.producto-emoji { font-size: 3rem; margin-bottom: .75rem; }
+.producto-nombre { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--verde); margin-bottom: 4px; }
+.producto-origen { font-size: 0.78rem; color: var(--text-muted); margin-bottom: .75rem; }
+.producto-precio { font-size: 1.1rem; font-weight: 700; color: var(--naranja); }
+.producto-unidad { font-size: 0.75rem; color: var(--text-muted); }
+
+.temporada { background: var(--verde); color: var(--crema); padding: 5rem 3rem; position: relative; overflow: hidden; }
+.temporada::after {
+  content: 'TEMPORADA'; position: absolute; right: -2rem; top: 50%;
+  transform: translateY(-50%) rotate(90deg); font-family: 'Playfair Display', serif;
+  font-size: 5rem; font-weight: 900; opacity: 0.05; color: white;
+  pointer-events: none; white-space: nowrap;
+}
+.temporada .section-title { color: var(--crema); max-width: 100%; }
+.temporada .section-sub { color: rgba(253,246,227,0.65); }
+.temp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 2.5rem; }
+.temp-card { background: var(--verde-mid); border-radius: 8px; padding: 1.5rem 1.25rem; text-align: center; transition: background 0.2s; }
+.temp-card:hover { background: var(--verde-light); }
+.temp-card .emoji { font-size: 2.5rem; margin-bottom: .5rem; }
+.temp-card .nombre { font-family: 'Playfair Display', serif; font-size: 0.95rem; font-weight: 700; color: var(--crema); }
+.temp-card .info { font-size: 0.75rem; color: rgba(253,246,227,0.6); margin-top: 4px; }
+
+.valores { background: var(--crema-dark); padding: 5rem 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+.valores-list { display: flex; flex-direction: column; gap: 1.5rem; }
+.valor-item { display: flex; gap: 1rem; align-items: flex-start; }
+.valor-icon { width: 44px; height: 44px; background: var(--verde); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0; }
+.valor-title { font-weight: 500; color: var(--verde); margin-bottom: 4px; font-size: 0.95rem; }
+.valor-text { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+
+.cta-section { background: var(--naranja); padding: 4rem 3rem; text-align: center; }
+.cta-section h2 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: white; margin-bottom: .75rem; }
+.cta-section p { color: rgba(255,255,255,0.85); margin-bottom: 2rem; font-size: 0.95rem; }
+.btn-white { background: white; color: var(--naranja); padding: 14px 32px; border: none; border-radius: 3px; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: transform 0.15s; }
+.btn-white:hover { transform: translateY(-2px); }
+
+footer { background: var(--verde); color: rgba(253,246,227,0.6); padding: 2rem 3rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; }
+
+@media (max-width: 768px) {
+  nav { padding: 1rem 1.5rem; }
+  nav ul { display: none; }
+  .hero { grid-template-columns: 1fr; min-height: auto; }
+  .hero-text { padding: 3rem 1.5rem; }
+  .hero-visual { display: none; }
+  .stats-bar { gap: 1.5rem; flex-wrap: wrap; padding: 1.5rem; }
+  .section { padding: 3rem 1.5rem; }
+  .temp-grid { grid-template-columns: repeat(2, 1fr); }
+  .valores { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 1.5rem; }
+  .cta-section { padding: 3rem 1.5rem; }
+  footer { flex-direction: column; gap: 1rem; text-align: center; padding: 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">La <span>Huerta</span> de Ana</div>
+  <ul>
+    <li><a href="#">Inicio</a></li>
+    <li><a href="#">Productos</a></li>
+    <li><a href="#">Temporada</a></li>
+    <li><a href="#">Contacto</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-text">
+    <span class="hero-badge">Fruta fresca · Producto local</span>
+    <h1>La fruta más <em>fresca</em> directo al barrio</h1>
+    <p class="hero-sub">Seleccionamos cada pieza a mano en los mejores mercados. Sin intermediarios, sin neveras industriales. Solo fruta de verdad.</p>
+    <div class="hero-btns">
+      <a href="#productos" class="btn-primary">Ver productos</a>
+      <a href="#contacto" class="btn-outline">Dónde estamos</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="fruit-circle">
+      🍊
+      <div class="fruit-orbit">🍋</div>
+      <div class="fruit-orbit">🍓</div>
+      <div class="fruit-orbit">🍇</div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stat"><div class="stat-num">+200</div><div class="stat-lab">Variedades</div></div>
+  <div class="stat"><div class="stat-num">12</div><div class="stat-lab">Años en el barrio</div></div>
+  <div class="stat"><div class="stat-num">Diaria</div><div class="stat-lab">Llegada de género</div></div>
+  <div class="stat"><div class="stat-num">Km 0</div><div class="stat-lab">Producto local</div></div>
+</div>
+
+<section class="section" id="productos">
+  <div class="section-label">Lo más vendido</div>
+  <div class="section-title">Fruta del día</div>
+  <div class="section-sub">Selección diaria según lo mejor que llega al mercado. Precio justo, calidad garantizada.</div>
+  <div class="productos-grid">
+    <div class="producto-card">
+      <div class="producto-emoji">🍊</div>
+      <div class="producto-nombre">Naranja Valencia</div>
+      <div class="producto-origen">Valencia · Km 0</div>
+      <div class="producto-precio">1,20€</div>
+      <div class="producto-unidad">el kg</div>
+    </div>
+    <div class="producto-card">
+      <div class="producto-emoji">🍓</div>
+      <div class="producto-nombre">Fresa Huelva</div>
+      <div class="producto-origen">Huelva · Temporada</div>
+      <div class="producto-precio">3,50€</div>
+      <div class="producto-unidad">la bandeja</div>
+    </div>
+    <div class="producto-card">
+      <div class="producto-emoji">🍌</div>
+      <div class="producto-nombre">Plátano Canario</div>
+      <div class="producto-origen">Canarias · IGP</div>
+      <div class="producto-precio">2,40€</div>
+      <div class="producto-unidad">el kg</div>
+    </div>
+    <div class="producto-card">
+      <div class="producto-emoji">🍇</div>
+      <div class="producto-nombre">Uva Moscatel</div>
+      <div class="producto-origen">Málaga · Temporada</div>
+      <div class="producto-precio">2,80€</div>
+      <div class="producto-unidad">el kg</div>
+    </div>
+    <div class="producto-card">
+      <div class="producto-emoji">🍑</div>
+      <div class="producto-nombre">Melocotón</div>
+      <div class="producto-origen">Aragón · Verano</div>
+      <div class="producto-precio">2,20€</div>
+      <div class="producto-unidad">el kg</div>
+    </div>
+    <div class="producto-card">
+      <div class="producto-emoji">🍍</div>
+      <div class="producto-nombre">Piña Golden</div>
+      <div class="producto-origen">Costa Rica · Import.</div>
+      <div class="producto-precio">3,90€</div>
+      <div class="producto-unidad">la pieza</div>
+    </div>
+  </div>
+</section>
+
+<section class="temporada">
+  <div class="section-label" style="color:var(--amarillo)">Calendario natural</div>
+  <div class="section-title">Ahora en temporada</div>
+  <div class="section-sub">Compramos según la temporada. Mejor sabor, mejor precio, menos huella.</div>
+  <div class="temp-grid">
+    <div class="temp-card"><div class="emoji">🍓</div><div class="nombre">Fresas</div><div class="info">Mar – Jun</div></div>
+    <div class="temp-card"><div class="emoji">🍑</div><div class="nombre">Melocotón</div><div class="info">Jul – Sep</div></div>
+    <div class="temp-card"><div class="emoji">🍇</div><div class="nombre">Uva</div><div class="info">Ago – Oct</div></div>
+    <div class="temp-card"><div class="emoji">🍊</div><div class="nombre">Naranja</div><div class="info">Nov – Mar</div></div>
+  </div>
+</section>
+
+<section class="valores">
+  <div>
+    <div class="section-label">Por qué elegirnos</div>
+    <div class="section-title">Fruta honesta, precio honesto</div>
+    <div class="section-sub">Llevamos más de 12 años en el barrio porque tratamos bien a la gente y vendemos lo que nos gustaría comer a nosotros.</div>
+  </div>
+  <div class="valores-list">
+    <div class="valor-item">
+      <div class="valor-icon">🌱</div>
+      <div><div class="valor-title">Producto local siempre que podemos</div><div class="valor-text">Priorizamos agricultores de la región. Menos transporte, más sabor y apoyamos a los de aquí.</div></div>
+    </div>
+    <div class="valor-item">
+      <div class="valor-icon">👁️</div>
+      <div><div class="valor-title">Selección pieza a pieza</div><div class="valor-text">No compramos a ciegas. Vamos al mercado, tocamos, olemos y elegimos. Como hacía tu abuela.</div></div>
+    </div>
+    <div class="valor-item">
+      <div class="valor-icon">💬</div>
+      <div><div class="valor-title">Te decimos qué está bueno hoy</div><div class="valor-text">Si algo no está en su mejor momento, te lo decimos. Siempre. Preferimos que vuelvas mañana.</div></div>
+    </div>
+    <div class="valor-item">
+      <div class="valor-icon">🚚</div>
+      <div><div class="valor-title">Género fresco cada mañana</div><div class="valor-text">Recibimos fruta a diario. Nunca vendemos lo que lleva más de 48h en la tienda.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="contacto">
+  <h2>¿Dónde estamos?</h2>
+  <p>C/ Mercat 14, L'Hospitalet de Llobregat · Lun–Sáb 8:00 a 20:00 · Tel: 93 123 45 67</p>
+  <button class="btn-white" onclick="alert('¡Nos vemos pronto!')">Cómo llegar</button>
+</section>
+
+<footer>
+  <div class="logo">La <span style="color:var(--amarillo)">Huerta</span> de Ana</div>
+  <div>© 2026 · La Huerta de Ana · Todos los derechos reservados</div>
+</footer>
+
+</body>
+</html>
